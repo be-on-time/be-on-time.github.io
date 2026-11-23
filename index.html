@@ -154,6 +154,7 @@ table.bill tr.total td{font-family:var(--f-display);font-weight:600;font-size:1.
 .settle.collect{background:var(--warn-bg);color:var(--warn)} .settle.refund{background:var(--ok-bg);color:var(--ok)}
 .fleet{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-bottom:28px}
 .bike{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.bike .btype{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
 .bike .plate{font-family:var(--f-mono);font-weight:600;font-size:.78rem;background:var(--plate);color:var(--plate-ink);align-self:flex-start;padding:3px 8px;border-radius:5px;border:1.5px solid var(--plate-ink)}
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 @media (prefers-reduced-motion:no-preference){.panel{animation:in .25s ease}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
@@ -191,12 +192,23 @@ footer{border-top:1px solid var(--line);padding-block:18px;font-size:.82rem;colo
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>
 const FLEET=[
- {id:"CG 10 AB 1234",model:"Honda Activa 6G",day:500},
- {id:"CG 10 AC 5678",model:"TVS Jupiter",day:450},
- {id:"CG 10 AD 2211",model:"Bajaj Pulsar 150",day:700},
- {id:"CG 10 AE 9087",model:"Royal Enfield Classic 350",day:1200},
- {id:"CG 10 AF 4410",model:"Hero Splendor Plus",day:400},
- {id:"CG 10 AG 7302",model:"Honda Shine",day:450}];
+ {id:"CG 10 AB 1234",model:"Honda Activa 6G",day:500,type:"Scooty"},
+ {id:"CG 10 AC 5678",model:"TVS Jupiter",day:450,type:"Scooty"},
+ {id:"CG 10 AH 3391",model:"Honda Activa 125",day:550,type:"Scooty"},
+ {id:"CG 10 AJ 6620",model:"Suzuki Access 125",day:550,type:"Scooty"},
+ {id:"CG 10 AK 1408",model:"TVS Ntorq 125",day:600,type:"Scooty"},
+ {id:"CG 10 AL 7754",model:"TVS iQube",day:600,type:"Electric"},
+ {id:"CG 10 AM 2093",model:"Ather Rizta",day:650,type:"Electric"},
+ {id:"CG 10 AF 4410",model:"Hero Splendor Plus",day:400,type:"Bike"},
+ {id:"CG 10 AG 7302",model:"Honda Shine",day:450,type:"Bike"},
+ {id:"CG 10 AN 5517",model:"Honda SP 125",day:500,type:"Bike"},
+ {id:"CG 10 AD 2211",model:"Bajaj Pulsar 150",day:700,type:"Bike"},
+ {id:"CG 10 AP 8862",model:"Bajaj Pulsar N160",day:750,type:"Bike"},
+ {id:"CG 10 AQ 4129",model:"Yamaha FZ-S Fi",day:750,type:"Bike"},
+ {id:"CG 10 AR 9946",model:"TVS Apache RTR 160 4V",day:800,type:"Bike"},
+ {id:"CG 10 AS 3075",model:"Royal Enfield Hunter 350",day:1100,type:"Bike"},
+ {id:"CG 10 AE 9087",model:"Royal Enfield Classic 350",day:1200,type:"Bike"}];
+const TYPES=["Scooty","Electric","Bike"];
 const DEPOSIT=1000, PER_KM=4, H=3600e3;
 const TERMS=[
  ["1.1","I will not cross the speed limit while riding.","मैं गति सीमा का उल्लंघन नहीं करूंगा।"],
@@ -284,7 +296,7 @@ function s1(){
    <label class="f">Full name <span class="hi">पूरा नाम</span><input id="f-name" value="${esc(draft.name)}" autocomplete="name"></label>
    <label class="f">Father's name <span class="hi">पिता का नाम</span><input id="f-father" value="${esc(draft.father)}"></label>
    <label class="f">Mobile number <span class="hi">मोबाइल नंबर</span><input id="f-phone" inputmode="numeric" maxlength="10" value="${esc(draft.phone)}" placeholder="10 digits"></label>
-   <label class="f">Bike <span class="hi">वाहन</span><select id="f-bike"><option value="">Choose an available bike</option>${FLEET.map(b=>`<option value="${b.id}" ${out.has(b.id)?"disabled":""} ${draft.bike===b.id?"selected":""}>${b.model} · ${b.id} · ${inr(b.day)}/day${out.has(b.id)?" (out)":""}</option>`).join("")}</select></label>
+   <label class="f">Bike <span class="hi">वाहन</span><select id="f-bike"><option value="">Choose an available bike</option>${TYPES.map(t=>`<optgroup label="${t==="Bike"?"Bikes":t==="Scooty"?"Scooty":"Electric scooty"}">${FLEET.filter(b=>b.type===t).map(b=>`<option value="${b.id}" ${out.has(b.id)?"disabled":""} ${draft.bike===b.id?"selected":""}>${b.model} · ${b.id} · ${inr(b.day)}/day${out.has(b.id)?" (out)":""}</option>`).join("")}</optgroup>`).join("")}</select></label>
    <label class="f">Pick-up time <span class="hi">से</span><input type="datetime-local" id="f-start" value="${toInput(draft.start)}"></label>
    <label class="f">Return time <span class="hi">तक</span><input type="datetime-local" id="f-due" value="${toInput(draft.due)}"></label>
   </div>
@@ -479,8 +491,8 @@ function renderOwner(){
   </div>
   <div class="sec-h"><h2>Bikes on rent</h2><span class="muted" style="font-size:.88rem">Soonest return first</span></div>
   <div class="list">${out.length?out.map(rentCard).join(""):`<div class="card pad muted">No bikes on rent right now. New rentals appear here after handover.</div>`}</div>
-  <div class="sec-h"><h2>Fleet</h2></div>
-  <div class="fleet">${FLEET.map(b=>`<div class="card bike"><span class="plate">${b.id}</span><b>${b.model}</b><span class="muted" style="font-size:.88rem">${inr(b.day)} per day</span><span>${outIds.has(b.id)?`<span class="pill idle">On rent</span>`:`<span class="pill ok">Available</span>`}</span></div>`).join("")}</div>
+  <div class="sec-h"><h2>Fleet</h2><span class="muted" style="font-size:.88rem">${FLEET.length-outIds.size} of ${FLEET.length} available</span></div>
+  <div class="fleet">${FLEET.map(b=>`<div class="card bike"><span class="plate">${b.id}</span><span class="btype">${b.type==="Electric"?"Electric scooty":b.type}</span><b>${b.model}</b><span class="muted" style="font-size:.88rem">${inr(b.day)} per day</span><span>${outIds.has(b.id)?`<span class="pill idle">On rent</span>`:`<span class="pill ok">Available</span>`}</span></div>`).join("")}</div>
   <div class="sec-h"><h2>Recently returned</h2></div>
   <div class="list">${done.length?done.map(r=>{const b=bikeOf(r.bike);return `<div class="card rent"><div class="row"><div class="who"><b>${esc(r.name)}</b>${r.example?`<span class="ex">Example</span>`:""}<div class="meta"><span class="mono">${r.no}</span><span>${b.model}</span><span>Returned ${fmt(r.returned.at)}</span><span>${r.returned.endKm-r.startKm} km ridden</span></div></div><span class="pill ${r.returned.net>0?"warn":"ok"}">${r.returned.net>0?"Collected "+inr(r.returned.net):"Refunded "+inr(-r.returned.net)}</span></div></div>`}).join(""):`<div class="card pad muted">Returned rentals will show here.</div>`}</div>`;
   bindOwner();icons();
