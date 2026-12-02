@@ -543,6 +543,34 @@ var REVIEWS = [
   if(document.readyState==='complete')go();else addEventListener('load',go);
 })();
 </script>
+<script>
+/* Be On Time visit + enquiry counter (own dashboard: /dashboard). Stores no names or numbers of customers. */
+(function(){
+  var U='https://flbjvwvzkearhkhzfmyz.supabase.co/rest/v1/rpc/site_log', K='sb_publishable_p6lYOCWbyCiC-893XN_W3Q_HrtcOehh';
+  try{ if(localStorage.getItem('beontime_owner')==='1' || /[?&]notrack/.test(location.search)) return; }catch(e){}
+  var vid; try{ vid=localStorage.getItem('beontime_vid'); }catch(e){}
+  if(!vid){ vid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2,12)); try{ localStorage.setItem('beontime_vid',vid); }catch(e){} }
+  var ua=navigator.userAgent, dev=/iPhone|iPad|iPod/.test(ua)?'iphone':(/Android/.test(ua)?'android':'other');
+  function log(ev,detail){
+    try{ fetch(U,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},
+      body:JSON.stringify({p_event:ev,p_visitor:vid,p_device:dev,p_detail:detail||null})}).catch(function(){}); }catch(e){}
+  }
+  log('visit');
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(/^tel:/.test(h)) log('call',h.replace(/\D/g,'').slice(-10));
+    else if(/google\.com\/maps/.test(h)) log('directions');
+    else if(/^mailto:/.test(h)) log('email');
+    else if(h==='#enquire') log('enquire_click');
+  },true);
+  var sw=window.sweepTo;
+  if(typeof sw==='function') window.sweepTo=function(u){
+    if(/^https:\/\/wa\.me\//.test(u) && /enquiry/i.test(decodeURIComponent(u))){ var b=document.getElementById('f-bike'); log('enquiry',b?b.value:''); }
+    return sw.apply(this,arguments);
+  };
+})();
+</script>
 <script data-goatcounter="https://beontime.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
