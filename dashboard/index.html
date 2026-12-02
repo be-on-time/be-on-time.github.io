@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Be On Time – Website Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111418;--muted:#5A6270;--blue:#0B4EA2;--blue-2:#1565C8;--blue-soft:#EEF4FC;--blue-mid:#9DBDE6;--line:#E4E8EE;--bg:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 40px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;font-size:17px;letter-spacing:-.2px}.brand span{color:var(--blue)}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0}
+.live{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(11,78,162,.5);animation:pulse 2s infinite}
+.dot.off{background:#B8C0CC;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(11,78,162,.45)}70%{box-shadow:0 0 0 8px rgba(11,78,162,0)}100%{box-shadow:0 0 0 0 rgba(11,78,162,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+
+/* PIN */
+#lock{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:24px 0}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:28px 22px;max-width:360px;width:100%;text-align:center}
+.card h1{font-size:20px;font-weight:700;margin-bottom:4px}
+.card p{color:var(--muted);font-size:14px;margin-bottom:18px}
+#pin{width:100%;font:600 26px/1 Poppins,system-ui,sans-serif;letter-spacing:10px;text-align:center;padding:14px 10px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);outline:none}
+#pin:focus{border-color:var(--blue)}
+.remember{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted);margin:14px 0}
+.remember input{accent-color:var(--blue);width:16px;height:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 15px Poppins,system-ui,sans-serif;padding:13px 18px;width:100%;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.err{color:var(--blue);font-weight:600;font-size:13px;min-height:20px;margin-top:10px}
+
+/* Report */
+#report{display:none}
+.tabs{display:flex;gap:6px;margin:18px 0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font:500 13px Poppins,system-ui,sans-serif;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.kpi .k{font-size:12.5px;color:var(--muted);font-weight:500}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi.hi{background:var(--blue);border-color:var(--blue);color:#fff}
+.kpi.hi .k,.kpi.hi .s{color:rgba(255,255,255,.82)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.mini .kpi .v{font-size:22px}
+section.box{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.box h2{font-size:15px;font-weight:600;margin-bottom:2px}
+.box .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.grid2{display:grid;gap:14px}
+@media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}.grid2 section.box{margin-top:0}.grid2{margin-top:14px}}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto}
+.funnel .row{margin-bottom:10px}
+.funnel .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.funnel .lab b{font-variant-numeric:tabular-nums}
+.track{height:12px;background:var(--blue-soft);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--blue);border-radius:6px;transition:width .5s}
+.list .item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list .item:last-child{border-bottom:0}
+.list .item .track{grid-column:1/-1;height:6px}
+.list .n{font-weight:600;font-variant-numeric:tabular-nums}
+.feed .ev{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.feed .ev:last-child{border-bottom:0}
+.feed time{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;padding-top:1px}
+.feed .what b{font-weight:600}
+.feed .what span{color:var(--muted);font-size:12.5px}
+.feed .what .tag{font-size:11px;color:var(--blue)}
+.feed .what .tag.strong{color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-right:6px}
+.tag.strong{background:var(--blue);color:#fff}
+.empty{color:var(--muted);font-size:13.5px;padding:6px 0}
+.foot{font-size:12px;color:var(--muted);margin-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot button{background:none;border:0;color:var(--blue);font:500 12px Poppins,system-ui,sans-serif;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">Be <span>On</span> Time<small>Website report</small></div>
+  <div class="live" id="live" hidden><span class="dot" id="dot"></span><span id="upd">Live</span></div>
+</div></header>
+
+<div class="wrap">
+  <div id="lock">
+    <form class="card" id="pinform" autocomplete="off">
+      <h1>Owner report</h1>
+      <p>Enter your 6-digit PIN to see QR scans and enquiries.</p>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-label="PIN" autofocus>
+      <label class="remember"><input type="checkbox" id="rem" checked> Keep me logged in on this phone</label>
+      <button class="btn" id="go" type="submit">Open report</button>
+      <div class="err" id="perr" role="alert"></div>
+    </form>
+  </div>
+
+  <div id="report">
+    <div class="tabs" role="group" aria-label="Time range">
+      <button class="tab" data-d="1" aria-pressed="true">Today</button>
+      <button class="tab" data-d="7" aria-pressed="false">7 days</button>
+      <button class="tab" data-d="30" aria-pressed="false">30 days</button>
+      <button class="tab" data-d="3650" aria-pressed="false">All time</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">QR scans / visits</div><div class="v" id="k-visits">–</div><div class="s" id="k-visits-s">&nbsp;</div></div>
+      <div class="kpi"><div class="k">Different people</div><div class="v" id="k-people">–</div><div class="s" id="k-people-s">&nbsp;</div></div>
+      <div class="kpi hi"><div class="k">WhatsApp enquiries</div><div class="v" id="k-enq">–</div><div class="s">sent from the form</div></div>
+      <div class="kpi hi"><div class="k">Calls</div><div class="v" id="k-calls">–</div><div class="s">tapped a phone number</div></div>
+    </div>
+    <div class="mini">
+      <div class="kpi"><div class="k">Enquiry rate</div><div class="v" id="k-rate">–</div><div class="s">enquired or called</div></div>
+      <div class="kpi"><div class="k">Directions</div><div class="v" id="k-dir">–</div><div class="s">opened Google Maps</div></div>
+      <div class="kpi"><div class="k">Form opened</div><div class="v" id="k-click">–</div><div class="s">“Enquire now” taps</div></div>
+    </div>
+
+    <section class="box chart">
+      <h2 id="c-title">Visits and enquiries</h2>
+      <div class="sub" id="c-sub">&nbsp;</div>
+      <div class="legend"><span><i style="background:var(--blue-mid)"></i>Visits</span><span><i style="background:var(--blue)"></i>Enquiries + calls</span></div>
+      <div id="chart"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="box funnel">
+        <h2>From scan to enquiry</h2>
+        <div class="sub">How many people moved to the next step</div>
+        <div id="funnel"></div>
+      </section>
+      <section class="box list">
+        <h2>Bikes asked about</h2>
+        <div class="sub">From WhatsApp enquiries</div>
+        <div id="bikes"></div>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <section class="box list">
+        <h2>Phones used</h2>
+        <div class="sub">Different people by phone type</div>
+        <div id="devices"></div>
+      </section>
+      <section class="box feed">
+        <h2>Latest activity</h2>
+        <div class="sub">Newest first, updates by itself</div>
+        <div id="feed"></div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <span id="since">&nbsp;</span>
+      <span>Visits from this phone are not counted. · <button id="out" type="button">Log out</button></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var API='https://flbjvwvzkearhkhzfmyz.supabase.co/rest/v1/rpc/site_stats', KEY='sb_publishable_p6lYOCWbyCiC-893XN_W3Q_HrtcOehh';
+  var pin='', days=1, timer=null, loading=false;
+  var $=function(id){return document.getElementById(id)};
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var nf=new Intl.NumberFormat('en-IN');
+  function n(x){return nf.format(x||0)}
+  var IST={timeZone:'Asia/Kolkata'};
+  function tm(t){return new Date(t).toLocaleTimeString('en-IN',Object.assign({hour:'numeric',minute:'2-digit'},IST))}
+  function dt(t){return new Date(t).toLocaleDateString('en-IN',Object.assign({day:'numeric',month:'short'},IST))}
+  function istDay(t){return new Date(t).toLocaleDateString('en-CA',IST)}
+
+  function call(p,d){
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_pin:p,p_days:d})})
+      .then(function(r){if(!r.ok)throw new Error('net');return r.json()});
+  }
+
+  // ---------- PIN ----------
+  $('pinform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=$('pin').value.replace(/\D/g,'');
+    if(p.length!==6){$('perr').textContent='Enter all 6 digits.';return}
+    $('go').disabled=true;$('perr').textContent='';
+    call(p,days).then(function(res){
+      $('go').disabled=false;
+      if(res.error==='wrong_pin'){$('perr').textContent='Wrong PIN. Try again.';$('pin').value='';$('pin').focus();return}
+      if(res.error==='locked'){$('perr').textContent='Too many wrong tries. Wait 10 minutes.';return}
+      pin=p; set('beontime_owner','1');
+      if($('rem').checked) set('beontime_pin',p);
+      open(res);
+    }).catch(function(){$('go').disabled=false;$('perr').textContent='No internet. Check the connection and try again.'});
+  });
+  $('pin').addEventListener('input',function(){$('perr').textContent=''});
+
+  function open(res){
+    $('lock').style.display='none';$('report').style.display='block';$('live').hidden=false;
+    render(res);
+    clearInterval(timer);timer=setInterval(refresh,30000);
+  }
+  function refresh(){
+    if(!pin||loading||document.hidden)return;
+    loading=true;
+    call(pin,days).then(function(res){
+      loading=false;
+      if(res.error){logout(res.error==='locked'?'Too many wrong tries. Wait 10 minutes.':'Your PIN has changed. Enter the new PIN.');return}
+      $('dot').classList.remove('off');render(res);
+    }).catch(function(){loading=false;$('dot').classList.add('off');$('upd').textContent='Offline – retrying'});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
+  function logout(msg){
+    pin='';set('beontime_pin',null);clearInterval(timer);
+    $('report').style.display='none';$('lock').style.display='grid';$('live').hidden=true;
+    $('pin').value='';$('perr').textContent=msg||'';
+  }
+  $('out').addEventListener('click',function(){logout('')});
+
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      days=+b.dataset.d;
+      document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      refresh();
+    });
+  });
+
+  // ---------- Render ----------
+  function render(r){
+    var t=r.totals||{}, label={1:'today',7:'in the last 7 days',30:'in the last 30 days',3650:'since counting started'}[days]||'';
+    $('upd').textContent='Live · updated '+tm(r.now);
+    $('k-visits').textContent=n(t.visits);
+    $('k-people').textContent=n(t.people);
+    $('k-visits-s').textContent=label;
+    $('k-people-s').textContent=t.people&&t.visits>t.people?n(t.visits-t.people)+' came back again':label;
+    $('k-enq').textContent=n(t.enquiries);
+    $('k-calls').textContent=n(t.calls);
+    $('k-rate').textContent=t.people?Math.round(100*t.leads/t.people)+'%':'–';
+    $('k-dir').textContent=n(t.directions);
+    $('k-click').textContent=n(t.enquire_click);
+
+    // chart: hourly for Today, daily otherwise
+    if(days===1){
+      $('c-title').textContent='Visits by hour, today';
+      var hrs=[];for(var h=0;h<24;h++)hrs.push({v:0,e:0});
+      // hourly visits come over the selected range (= today)
+      (r.hours||[]).forEach(function(x){hrs[x.h].v=x.visits;hrs[x.h].e=x.leads||0});
+      $('c-sub').textContent='India time (IST)';
+      $('chart').innerHTML=bars(hrs.map(function(x,i){return{lab:i%3===0?(i%12||12)+(i<12?'a':'p'):'',v:x.v,e:x.e,tip:(i%12||12)+(i<12?' AM':' PM')}}));
+    } else {
+      $('c-title').textContent='Visits and enquiries by day';
+      var d=r.daily||[], step=Math.ceil(d.length/8);
+      $('c-sub').textContent=d.length?dt(d[0].day+'T12:00:00+05:30')+' – '+dt(d[d.length-1].day+'T12:00:00+05:30')+(days>90?' (last 90 days shown)':''):'';
+      $('chart').innerHTML=bars(d.map(function(x,i){var lab=dt(x.day+'T12:00:00+05:30');return{lab:(d.length-1-i)%step===0?lab:'',v:x.visits,e:x.enquiries+x.calls,tip:lab}}));
+    }
+
+    // funnel
+    var top=t.people||0;
+    $('funnel').innerHTML=[
+      ['Visited the page',t.people,'people'],
+      ['Opened the enquiry form',t.enquire_click,'taps'],
+      ['Sent enquiry or called',t.leads,'people']
+    ].map(function(s){var w=top?Math.min(100,Math.round(100*(s[1]||0)/top)):0;
+      return '<div class="row"><div class="lab"><span>'+s[0]+'</span><b>'+n(s[1])+' <span style="font-weight:400;color:var(--muted);font-size:12px">'+s[2]+'</span></b></div><div class="track"><div class="fill" style="width:'+w+'%"></div></div></div>'}).join('');
+
+    // bikes
+    var b=r.bikes||[], bm=b.length?b[0].n:1;
+    $('bikes').innerHTML=b.length?b.slice(0,8).map(function(x){return '<div class="item"><span>'+esc(x.bike)+'</span><span class="n">'+n(x.n)+'</span><div class="track"><div class="fill" style="width:'+Math.round(100*x.n/bm)+'%"></div></div></div>'}).join(''):'<p class="empty">No enquiries yet '+label+'.</p>';
+
+    // devices
+    var dv=r.devices||{}, names={android:'Android',iphone:'iPhone',other:'Computer / other'}, tot=0;
+    Object.keys(dv).forEach(function(k){tot+=dv[k]});
+    $('devices').innerHTML=tot?['android','iphone','other'].filter(function(k){return dv[k]}).map(function(k){var p=Math.round(100*dv[k]/tot);return '<div class="item"><span>'+names[k]+'</span><span class="n">'+n(dv[k])+' · '+p+'%</span><div class="track"><div class="fill" style="width:'+p+'%"></div></div></div>'}).join(''):'<p class="empty">No visits yet '+label+'.</p>';
+
+    // feed
+    var ev={visit:['Visit',''],enquire_click:['Opened enquiry form',''],enquiry:['WhatsApp enquiry','strong'],call:['Call','strong'],directions:['Directions',''],email:['Email','']};
+    var dev={android:'Android',iphone:'iPhone',other:'Computer'};
+    var rc=r.recent||[], today2=istDay(r.now);
+    $('feed').innerHTML=rc.length?rc.slice(0,12).map(function(x){var e=ev[x.event]||[x.event,''],det=x.detail&&x.event==='enquiry'?esc(x.detail)+' · ':'';
+      return '<div class="ev"><time>'+(istDay(x.t)===today2?tm(x.t):dt(x.t))+'</time><div class="what"><span class="tag'+(e[1]?' '+e[1]:'')+'">'+e[0]+'</span><span>'+det+(dev[x.device]||'')+'</span></div></div>'}).join(''):'<p class="empty">Nothing yet. Activity appears here as soon as someone scans the QR.</p>';
+
+    var a=r.alltime||{};
+    $('since').textContent=a.first?'Counting since '+dt(a.first)+' · all time: '+n(a.visits)+' visits, '+n(a.enquiries)+' enquiries, '+n(a.calls)+' calls':'Counting has started. The first scan will show here.';
+  }
+
+  function bars(pts){
+    var cw0=(document.getElementById('chart').clientWidth||640), W=Math.max(320,Math.min(640,cw0)),H=Math.round(W<480?190:210),pl=26,pr=6,pt=10,pb=26,cw=W-pl-pr,ch=H-pt-pb;
+    var max=Math.max(4,Math.max.apply(null,pts.map(function(p){return p.v}).concat(pts.map(function(p){return p.e}))));
+    var nice=Math.ceil(max/4)*4, bw=cw/pts.length, g=Math.max(1,Math.min(6,bw*.25));
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart of visits and enquiries">';
+    for(var i=0;i<=4;i++){var y=pt+ch-ch*i/4;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#E4E8EE" stroke-width="1"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#5A6270">'+(nice*i/4)+'</text>'}
+    pts.forEach(function(p,i){
+      var x=pl+i*bw+g/2,w=bw-g,hv=ch*p.v/nice,he=ch*p.e/nice;
+      s+='<g><title>'+esc(p.tip)+': '+p.v+' visits, '+p.e+' enquiries + calls</title>';
+      s+='<rect x="'+x+'" y="'+(pt+ch-hv)+'" width="'+w+'" height="'+hv+'" rx="'+Math.min(3,w/3)+'" fill="#9DBDE6"/>';
+      if(p.e)s+='<rect x="'+(x+w*.2)+'" y="'+(pt+ch-he)+'" width="'+(w*.6)+'" height="'+he+'" rx="'+Math.min(3,w/4)+'" fill="#0B4EA2"/>';
+      s+='<rect x="'+(pl+i*bw)+'" y="'+pt+'" width="'+bw+'" height="'+ch+'" fill="transparent"/></g>';
+      if(p.lab)s+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#5A6270">'+esc(p.lab)+'</text>';
+    });
+    return s+'</svg>';
+  }
+
+  // auto-login on this phone
+  var saved=get('beontime_pin');
+  if(saved){ $('pin').value=saved; $('pinform').requestSubmit?$('pinform').requestSubmit():$('go').click(); }
+})();
+</script>
+</body>
+</html>
