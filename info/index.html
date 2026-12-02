@@ -205,7 +205,7 @@ footer{padding:22px 0 90px;border-top:1px solid var(--line);font-size:12px;color
   <h2 class="reveal">Our <span>bikes</span></h2>
   <p class="sub reveal">Starting prices per hour*. Call us for colours and today's availability.</p>
   <div id="fleet"></div>
-  <p class="star-note">*Hourly price on the 24-hour package. 5% GST extra.</p>
+  <p class="star-note">*Hourly price on the 24-hour package. All prices include 5% GST.</p>
 </section>
 
 <section id="reviews">
@@ -422,9 +422,10 @@ var REVIEWS = [
     if(!bike) return f;
     if(!BIKES[bike]){f.state='unsure';return f}
     var b=BIKES[bike], ratePaise=Math.round(parseFloat(b.hr)*100);
-    var raw=Math.round(ratePaise*f.mins/60), rent=Math.max(raw,MIN_RENT), gst=Math.round(rent*GST_PCT/100);
-    f.state='ok'; f.bike=bike; f.hr=b.hr; f.raw=raw; f.rent=rent; f.gst=gst; f.total=rent+gst; f.deposit=DEPOSIT[b.cat]; f.payable=f.total+f.deposit;
-    f.note=raw<MIN_RENT?'Minimum charge ₹259 applied ('+hrsDec(f.mins)+' × ₹'+b.hr+' = '+inr(raw)+')':'';
+    var raw=Math.round(ratePaise*f.mins/60), total=Math.max(raw,MIN_RENT), gst=Math.round(total*GST_PCT/(100+GST_PCT));
+    // Prices are GST-inclusive: the GST part is taken out of the price, not added on top.
+    f.state='ok'; f.bike=bike; f.hr=b.hr; f.raw=raw; f.rent=total-gst; f.gst=gst; f.total=total; f.deposit=DEPOSIT[b.cat]; f.payable=f.total+f.deposit;
+    f.note=raw<MIN_RENT?'Minimum charge ₹259 incl. GST applied ('+hrsDec(f.mins)+' × ₹'+b.hr+' = '+inr(raw)+')':'';
     return f;
   }
   var fareBox=document.getElementById('fare');
@@ -434,8 +435,8 @@ var REVIEWS = [
     if(f.state==='hint') h+='<p class="hint">Choose a bike, pick-up and return time to see the charges.</p>';
     else if(f.state==='bad') h+='<p class="bad">'+esc(f.msg)+'</p>';
     else if(f.state==='unsure') h+=row('Bike',esc(sel.value))+row('Hours',hrsTxt(f.mins))+'<p class="hint">'+NOT_SURE+'</p>';
-    else h+=row('Bike',esc(f.bike))+row('Hours',hrsTxt(f.mins))+row('Rate','₹'+esc(f.hr)+' /hr')+row('Rent',inr(f.rent))
-      +(f.note?'<p class="note">'+f.note+'</p>':'')+row('GST (5%)',inr(f.gst))+row('Total (incl. 5% GST)',inr(f.total),'tot')
+    else h+=row('Bike',esc(f.bike))+row('Hours',hrsTxt(f.mins))+row('Rate','₹'+esc(f.hr)+' /hr (incl. GST)')+row('Rent (before GST)',inr(f.rent))
+      +row('GST (5%, included)',inr(f.gst))+row('Total (incl. 5% GST)',inr(f.total),'tot')+(f.note?'<p class="note">'+f.note+'</p>':'')
       +row('Security deposit — 100% refundable',inr(f.deposit),'dep')
       +row('Total payable (incl. refundable deposit)',inr(f.payable),'pay');
     fareBox.innerHTML=h;
@@ -443,8 +444,8 @@ var REVIEWS = [
   function fareText(f){
     if(f.state==='unsure') return '\n\n'+NOT_SURE;
     if(f.state!=='ok') return '';
-    return '\n\nCharges\nHours: '+hrsTxt(f.mins)+'\nRate: ₹'+f.hr+'/hr\nRent: '+inr(f.rent)+(f.note?'\n'+f.note:'')
-      +'\nGST (5%): '+inr(f.gst)+'\nTotal (incl. 5% GST): '+inr(f.total)+'\nSecurity deposit — 100% refundable: '+inr(f.deposit)+'\nTotal payable (incl. refundable deposit): '+inr(f.payable);
+    return '\n\nCharges\nHours: '+hrsTxt(f.mins)+'\nRate: ₹'+f.hr+'/hr (incl. GST)\nRent (before GST): '+inr(f.rent)
+      +'\nGST (5%, included): '+inr(f.gst)+'\nTotal (incl. 5% GST): '+inr(f.total)+(f.note?'\n'+f.note:'')+'\nSecurity deposit — 100% refundable: '+inr(f.deposit)+'\nTotal payable (incl. refundable deposit): '+inr(f.payable);
   }
   [fd,ft,td,tt,sel].forEach(function(i){i.addEventListener('input',showFare);i.addEventListener('change',showFare)});
   showFare();
